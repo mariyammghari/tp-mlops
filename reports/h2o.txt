@@ -1,0 +1,10 @@
+23:45:30.270: AutoML: XGBoost is not available; skipping it.
+modele explique : GBM_1_AutoML_1_20261224_234530
+  variable  scaled_importance
+   montant              1.000
+  freq_24h              0.399
+anciennete              0.340
+      nuit              0.279
+Mme Benali (log-cote) : {'montant': 4.407, 'anciennete': 1.327, 'freq_24h': -0.128, 'nuit': 3.648, 'BiasTerm': -5.846}
+P(fraude) = 0.968
+graphique ecrit

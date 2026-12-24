@@ -1,0 +1,37 @@
+<?xml version='1.0' encoding='utf8'?>
+<scheme version="2.0" title="TP08 - Explication de la fraude" description="Classe cible 1">
+  <nodes>
+    <node id="0" title="Transactions" name="File" qualified_name="Orange.widgets.data.owfile.OWFile" position="(80, 220)" />
+    <node id="1" title="Data Sampler" name="Data Sampler" qualified_name="Orange.widgets.data.owdatasampler.OWDataSampler" position="(240, 220)" />
+    <node id="2" title="Random Forest" name="Random Forest" qualified_name="Orange.widgets.model.owrandomforest.OWRandomForest" position="(440, 100)" />
+    <node id="3" title="Feature Importance" name="Feature Importance" qualified_name="orangecontrib.explain.widgets.owpermutationimportance.OWPermutationImportance" position="(720, 60)" />
+    <node id="4" title="Explain Model" name="Explain Model" qualified_name="orangecontrib.explain.widgets.owexplainmodel.OWExplainModel" position="(720, 200)" />
+    <node id="5" title="ICE" name="ICE" qualified_name="orangecontrib.explain.widgets.owice.OWICE" position="(720, 340)" />
+    <node id="6" title="Explain Prediction" name="Explain Prediction" qualified_name="orangecontrib.explain.widgets.owexplainprediction.OWExplainPrediction" position="(720, 510)" />
+    <node id="7" title="Benali" name="File" qualified_name="Orange.widgets.data.owfile.OWFile" position="(440, 550)" />
+  </nodes>
+  <links>
+    <link id="0" source_node_id="0" sink_node_id="1" source_channel="Data" sink_channel="Data" enabled="true" />
+    <link id="1" source_node_id="1" sink_node_id="2" source_channel="Data Sample" sink_channel="Data" enabled="true" />
+    <link id="2" source_node_id="2" sink_node_id="3" source_channel="Model" sink_channel="Model" enabled="true" />
+    <link id="3" source_node_id="1" sink_node_id="3" source_channel="Remaining Data" sink_channel="Data" enabled="true" />
+    <link id="4" source_node_id="2" sink_node_id="4" source_channel="Model" sink_channel="Model" enabled="true" />
+    <link id="5" source_node_id="1" sink_node_id="4" source_channel="Remaining Data" sink_channel="Data" enabled="true" />
+    <link id="6" source_node_id="2" sink_node_id="5" source_channel="Model" sink_channel="Model" enabled="true" />
+    <link id="7" source_node_id="1" sink_node_id="5" source_channel="Remaining Data" sink_channel="Data" enabled="true" />
+    <link id="8" source_node_id="2" sink_node_id="6" source_channel="Model" sink_channel="Model" enabled="true" />
+    <link id="9" source_node_id="1" sink_node_id="6" source_channel="Data Sample" sink_channel="Background Data" enabled="true" />
+    <link id="10" source_node_id="7" sink_node_id="6" source_channel="Data" sink_channel="Data" enabled="true" />
+  </links>
+  <annotations />
+  <node_properties>
+    <properties node_id="0" format="pickle">gAWVxgAAAAAAAAB9lCiMC2FjdGl2ZV9wYXRolIweb3Jhbmdld2lkZ2V0LnV0aWxzLmZpbGVkaWFsb2dzlIwKUmVjZW50UGF0aJSTlCmBlH2UKIwHYWJzcGF0aJSMAJSMBnByZWZpeJSMB2Jhc2VkaXKUjAdyZWxwYXRolIwQdHJhbnNhY3Rpb25zLnRhYpSMBXRpdGxllGgIjAVzaGVldJRoCIwLZmlsZV9mb3JtYXSUTnVijAZzb3VyY2WUSwCMC19fdmVyc2lvbl9flEsCdS4=</properties>
+    <properties node_id="1" format="literal">{'sampleSizePercentage': 75, 'stratify': True, 'use_seed': True}</properties>
+    <properties node_id="2" format="literal">{'n_estimators': 100, 'use_random_state': True}</properties>
+    <properties node_id="3" format="pickle">gAWVhQEAAAAAAAB9lCiMCWF1dG9fc2VuZJSIjBJjb250cm9sQXJlYVZpc2libGWUiIwMbl9hdHRyaWJ1dGVzlEsKjAluX3JlcGVhdHOUSwWME3NhdmVkV2lkZ2V0R2VvbWV0cnmUTowJc2VsZWN0aW9ulCmMD3Zpc3VhbF9zZXR0aW5nc5R9lIwKem9vbV9sZXZlbJRLAIwLX192ZXJzaW9uX1+USwGMEGNvbnRleHRfc2V0dGluZ3OUXZSMFW9yYW5nZXdpZGdldC5zZXR0aW5nc5SMB0NvbnRleHSUk5QpgZR9lCiMBnZhbHVlc5R9lCiMC3Njb3JlX2luZGV4lEsASv7///+GlGgKSwF1jAphdHRyaWJ1dGVzlCiMB21vbnRhbnSUSwKGlIwKYW5jaWVubmV0ZZRLAoaUjAhmcmVxXzI0aJRLAoaUjAZudWl0PTCUSwKGlIwGbnVpdD0xlEsChpR0lIwFbWV0YXOUKYwKY2xhc3NfdmFyc5SMBmZyYXVkZZRLAYaUhZR1YmF1Lg==</properties>
+    <properties node_id="4" format="pickle">gAWVFwEAAAAAAAB9lCiMCWF1dG9fc2VuZJSIjBJjb250cm9sQXJlYVZpc2libGWUiIwMbl9hdHRyaWJ1dGVzlEsKjBNzYXZlZFdpZGdldEdlb21ldHJ5lE6MCXNlbGVjdGlvbpQpjAtzaG93X2xlZ2VuZJSIjA92aXN1YWxfc2V0dGluZ3OUfZSMCnpvb21fbGV2ZWyUSwCMC19fdmVyc2lvbl9flEsBjBBjb250ZXh0X3NldHRpbmdzlF2UjBVvcmFuZ2V3aWRnZXQuc2V0dGluZ3OUjAdDb250ZXh0lJOUKYGUfZQojAZ2YWx1ZXOUfZQojAx0YXJnZXRfaW5kZXiUSwFoCksBdYwHY2xhc3Nlc5SMATCUjAExlIaUdWJhdS4=</properties>
+    <properties node_id="5" format="pickle">gAWVnQEAAAAAAAB9lCiMCWF1dG9fc2VuZJSIjAhjZW50ZXJlZJSIjBJjb250cm9sQXJlYVZpc2libGWUiIwTb3JkZXJfYnlfaW1wb3J0YW5jZZSJjBNzYXZlZFdpZGdldEdlb21ldHJ5lE6MCXNlbGVjdGlvbpROjAlzaG93X21lYW6UiIwPdmlzdWFsX3NldHRpbmdzlH2UjAtfX3ZlcnNpb25fX5RLAYwQY29udGV4dF9zZXR0aW5nc5RdlIwVb3Jhbmdld2lkZ2V0LnNldHRpbmdzlIwHQ29udGV4dJSTlCmBlH2UKIwGdmFsdWVzlH2UKIwJY29sb3JfdmFylE5K/v///4aUjAdmZWF0dXJllIwHbW9udGFudJRLZoaUjAx0YXJnZXRfaW5kZXiUSwFK/v///4aUaApLAXWMCmF0dHJpYnV0ZXOUKGgXSwKGlIwKYW5jaWVubmV0ZZRLAoaUjAhmcmVxXzI0aJRLAoaUjARudWl0lEsBhpR0lIwFbWV0YXOUKYwKY2xhc3NfdmFyc5SMBmZyYXVkZZRLAYaUhZR1YmF1Lg==</properties>
+    <properties node_id="6" format="pickle">gAWVyQAAAAAAAAB9lCiMEmNvbnRyb2xBcmVhVmlzaWJsZZSIjBNzYXZlZFdpZGdldEdlb21ldHJ5lE6MCnN0cmlwZV9sZW6USwqMC19fdmVyc2lvbl9flEsBjBBjb250ZXh0X3NldHRpbmdzlF2UjBVvcmFuZ2V3aWRnZXQuc2V0dGluZ3OUjAdDb250ZXh0lJOUKYGUfZQojAZ2YWx1ZXOUfZQojAx0YXJnZXRfaW5kZXiUSwFoBEsBdYwHY2xhc3Nlc5SMATCUjAExlIaUdWJhdS4=</properties>
+    <properties node_id="7" format="pickle">gAWVwAAAAAAAAAB9lCiMC2FjdGl2ZV9wYXRolIweb3Jhbmdld2lkZ2V0LnV0aWxzLmZpbGVkaWFsb2dzlIwKUmVjZW50UGF0aJSTlCmBlH2UKIwHYWJzcGF0aJSMAJSMBnByZWZpeJSMB2Jhc2VkaXKUjAdyZWxwYXRolIwKYmVuYWxpLnRhYpSMBXRpdGxllGgIjAVzaGVldJRoCIwLZmlsZV9mb3JtYXSUTnVijAZzb3VyY2WUSwCMC19fdmVyc2lvbl9flEsCdS4=</properties>
+  </node_properties>
+</scheme>

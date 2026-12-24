@@ -1,0 +1,242 @@
+$ kubectl apply -f -
+deployment.apps/fraude-api created
+
+$ kubectl apply -f -
+service/fraude-api created
+
+$ kubectl rollout status deployment/fraude-api --timeout=240s
+Waiting for deployment "fraude-api" rollout to finish: 0 of 2 updated replicas are available...
+Waiting for deployment "fraude-api" rollout to finish: 1 of 2 updated replicas are available...
+deployment "fraude-api" successfully rolled out
+
+$ kubectl get pods
+NAME                          READY   STATUS    RESTARTS   AGE
+fraude-api-7b597b698c-jkfth   1/1     Running   0          40s
+fraude-api-7b597b698c-jmcgm   1/1     Running   0          40s
+
+$ kubectl run reference --rm -i --restart=Never --image=fraude-api:1.0 -- python -
+..\.venv\Scripts\python.exe : All commands and output from this session will be recorded in container logs, including 
+credentials and sensitive information passed through the command prompt.
+ 
+If you don't see a command prompt, try pressing enter.
+{'fraude': True, 'probabilite': 0.8899, 'version': '1.0', 'hote': 'fraude-api-7b597b698c-jkfth'}
+pod "reference" deleted from default namespace
+
+$ kubectl run observateur --rm -i --restart=Never --image=fraude-api:1.0 -- python api/client.py 10
+All commands and output from this session will be recorded in container logs, including credentials and sensitive 
+information passed through the command prompt.
+If you don't see a command prompt, try pressing enter.
+23:55:20 {'v1.0': 6} pods: 2 erreurs: 0
+23:55:23 {'v1.0': 5} pods: 2 erreurs: 0
+23:55:25 {'v1.0': 6} pods: 2 erreurs: 0
+23:55:27 {'v1.0': 5} pods: 2 erreurs: 0
+23:55:30 {'v1.0': 6} pods: 2 erreurs: 0
+reponses par pod : {'fraude-api-7b597b698c-jkfth': 18, 'fraude-api-7b597b698c-jmcgm': 10}
+pod "observateur" deleted from default namespace
+
+$ kubectl scale deployment fraude-api --replicas=4
+deployment.apps/fraude-api scaled
+
+$ kubectl rollout status deployment/fraude-api --timeout=240s
+Waiting for deployment "fraude-api" rollout to finish: 2 of 4 updated replicas are available...
+Waiting for deployment "fraude-api" rollout to finish: 3 of 4 updated replicas are available...
+deployment "fraude-api" successfully rolled out
+
+$ kubectl get pods
+NAME                          READY   STATUS    RESTARTS   AGE
+fraude-api-7b597b698c-j6vcc   1/1     Running   0          49s
+fraude-api-7b597b698c-jkfth   1/1     Running   0          115s
+fraude-api-7b597b698c-jmcgm   1/1     Running   0          115s
+fraude-api-7b597b698c-zwwz8   1/1     Running   0          49s
+
+$ kubectl run observateur --rm -i --restart=Never --image=fraude-api:1.0 -- python api/client.py 10
+All commands and output from this session will be recorded in container logs, including credentials and sensitive 
+information passed through the command prompt.
+If you don't see a command prompt, try pressing enter.
+23:56:28 {'v1.0': 3} pods: 2 erreurs: 0
+23:56:30 {'v1.0': 4} pods: 3 erreurs: 0
+23:56:33 {'v1.0': 5} pods: 3 erreurs: 0
+23:56:35 {'v1.0': 5} pods: 4 erreurs: 0
+23:56:37 {'v1.0': 5} pods: 3 erreurs: 0
+reponses par pod : {'fraude-api-7b597b698c-j6vcc': 7, 'fraude-api-7b597b698c-jkfth': 5, 'fraude-api-7b597b698c-zwwz8': 6, 'fraude-api-7b597b698c-jmcgm': 4}
+pod "observateur" deleted from default namespace
+
+$ kubectl get pods -l app=fraude-api -o name
+pod/fraude-api-7b597b698c-j6vcc
+pod/fraude-api-7b597b698c-jkfth
+pod/fraude-api-7b597b698c-jmcgm
+pod/fraude-api-7b597b698c-zwwz8
+
+$ kubectl delete pod/fraude-api-7b597b698c-j6vcc
+pod "fraude-api-7b597b698c-j6vcc" deleted from default namespace
+
+$ kubectl rollout status deployment/fraude-api --timeout=240s
+Waiting for deployment "fraude-api" rollout to finish: 3 of 4 updated replicas are available...
+deployment "fraude-api" successfully rolled out
+
+$ kubectl get pods
+NAME                          READY   STATUS    RESTARTS   AGE
+fraude-api-7b597b698c-jkfth   1/1     Running   0          2m55s
+fraude-api-7b597b698c-jmcgm   1/1     Running   0          2m55s
+fraude-api-7b597b698c-zwl42   1/1     Running   0          37s
+fraude-api-7b597b698c-zwwz8   1/1     Running   0          109s
+
+$ kubectl scale deployment fraude-api --replicas=2
+deployment.apps/fraude-api scaled
+
+$ kubectl rollout status deployment/fraude-api --timeout=240s
+deployment "fraude-api" successfully rolled out
+
+$ kubectl get pods
+NAME                          READY   STATUS        RESTARTS   AGE
+fraude-api-7b597b698c-jkfth   1/1     Running       0          3m2s
+fraude-api-7b597b698c-jmcgm   1/1     Running       0          3m2s
+fraude-api-7b597b698c-zwl42   1/1     Terminating   0          44s
+fraude-api-7b597b698c-zwwz8   1/1     Terminating   0          116s
+
+
+
+
+
+
+0.3s done
+
+
+Image: "fraude-api:2.0" with ID "sha256:7c437c0606d0219eca881175bfae4a895e19c756615bf64a0de53bd0b120f551" not yet 
+present on node "tp-mlops-control-plane", loading...
+Client pendant la version 2.0
+All commands and output from this session will be recorded in container logs, including credentials and sensitive 
+information passed through the command prompt.
+If you don't see a command prompt, try pressing enter.
+$ kubectl set image deployment/fraude-api api=fraude-api:2.0
+00:00:23 {'v1.0': 4} pods: 2 erreurs: 0
+deployment.apps/fraude-api image updated
+
+$ kubectl rollout status deployment/fraude-api --timeout=240s
+00:00:25 {'v1.0': 4} pods: 2 erreurs: 0
+00:00:27 {'v1.0': 5} pods: 1 erreurs: 0
+00:00:30 {'v1.0': 5} pods: 2 erreurs: 0
+00:00:32 {'v1.0': 6} pods: 2 erreurs: 0
+00:00:34 {'v1.0': 6} pods: 2 erreurs: 0
+00:00:36 {'v1.0': 5} pods: 2 erreurs: 0
+00:00:39 {'v1.0': 5} pods: 2 erreurs: 0
+00:00:41 {'v1.0': 7} pods: 2 erreurs: 0
+00:00:43 {'v1.0': 6} pods: 2 erreurs: 0
+00:00:45 {'v1.0': 5} pods: 2 erreurs: 0
+00:00:48 {'v1.0': 5} pods: 1 erreurs: 0
+00:00:50 {'v1.0': 6} pods: 2 erreurs: 0
+00:00:53 {'v1.0': 1} pods: 1 erreurs: 0
+00:00:55 {'v1.0': 5} pods: 2 erreurs: 0
+00:00:58 {'v1.0': 5} pods: 2 erreurs: 0
+00:01:00 {'v1.0': 5} pods: 2 erreurs: 0
+00:01:02 {'v2.0': 3, 'v1.0': 1} pods: 2 erreurs: 0
+reponses par pod : {'fraude-api-7b597b698c-jkfth': 39, 'fraude-api-7b597b698c-jmcgm': 47, 'fraude-api-5646748c6d-z9qvn': 3}
+pod "observateur" deleted from default namespace
+Waiting for deployment "fraude-api" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "fraude-api" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "fraude-api" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "fraude-api" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "fraude-api" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "fraude-api" rollout to finish: 1 old replicas are pending termination...
+deployment "fraude-api" successfully rolled out
+
+$ kubectl get pods
+NAME                          READY   STATUS        RESTARTS   AGE
+fraude-api-5646748c6d-h4ns4   1/1     Running       0          34s
+fraude-api-5646748c6d-z9qvn   1/1     Running       0          71s
+fraude-api-7b597b698c-jkfth   1/1     Terminating   0          7m7s
+suivi                         1/1     Running       0          30s
+
+$ kubectl rollout history deployment/fraude-api
+deployment.apps/fraude-api 
+REVISION  CHANGE-CAUSE
+1         <none>
+2         <none>
+
+
+
+
+
+
+
+0.3s done
+
+
+Image: "fraude-api:2.1" with ID "sha256:36cb83590dd127930382f4868bac8b833f30d6b1ba120e9a550c00ee16708312" not yet 
+present on node "tp-mlops-control-plane", loading...
+Client pendant la version 2.1
+All commands and output from this session will be recorded in container logs, including credentials and sensitive 
+information passed through the command prompt.
+If you don't see a command prompt, try pressing enter.
+00:03:28 {'v2.0': 3} pods: 1 erreurs: 0
+$ kubectl set image deployment/fraude-api api=fraude-api:2.1
+deployment.apps/fraude-api image updated
+
+$ kubectl rollout status deployment/fraude-api --timeout=40s
+00:03:31 {'v2.0': 6} pods: 2 erreurs: 0
+00:03:33 {'v2.0': 8} pods: 2 erreurs: 0
+00:03:35 {'v2.0': 6} pods: 2 erreurs: 0
+00:03:38 {'v2.0': 6} pods: 2 erreurs: 0
+00:03:40 {'v2.0': 6} pods: 2 erreurs: 0
+00:03:42 {'v2.0': 5} pods: 2 erreurs: 0
+00:03:46 {'v2.0': 7} pods: 2 erreurs: 1
+00:03:48 {'v2.0': 3} pods: 1 erreurs: 0
+00:03:50 {'v2.0': 6} pods: 2 erreurs: 0
+00:03:52 {'v2.0': 6} pods: 2 erreurs: 0
+00:03:55 {'v2.0': 6} pods: 1 erreurs: 0
+00:03:57 {'v2.0': 5} pods: 2 erreurs: 0
+00:03:59 {'v2.0': 5} pods: 2 erreurs: 0
+00:04:04 {'v2.0': 6} pods: 1 erreurs: 0
+00:04:06 {'v2.0': 11} pods: 2 erreurs: 0
+00:04:08 {'v2.0': 10} pods: 2 erreurs: 0
+00:04:10 {'v2.0': 11} pods: 2 erreurs: 0
+00:04:12 {'v2.0': 10} pods: 2 erreurs: 0
+error: timed out waiting for the condition
+Waiting for deployment "fraude-api" rollout to finish: 1 out of 2 new replicas have been updated...
+
+$ kubectl get pods
+NAME                          READY   STATUS    RESTARTS      AGE
+fraude-api-5646748c6d-h4ns4   1/1     Running   0             3m14s
+fraude-api-5646748c6d-z9qvn   1/1     Running   0             3m51s
+fraude-api-5d84bf5589-mbr4c   0/1     Running   1 (33s ago)   45s
+observateur                   1/1     Running   0             51s
+
+$ kubectl logs -l app=fraude-api --tail=4 --prefix=true
+00:04:15 {'v2.0': 11} pods: 2 erreurs: 0
+[pod/fraude-api-5646748c6d-h4ns4/api] INFO:     10.244.0.1:60234 - "GET /health HTTP/1.1" 200 OK
+[pod/fraude-api-5646748c6d-h4ns4/api] INFO:     10.244.0.17:59092 - "POST /predict HTTP/1.1" 200 OK
+[pod/fraude-api-5646748c6d-h4ns4/api] INFO:     10.244.0.17:59112 - "POST /predict HTTP/1.1" 200 OK
+[pod/fraude-api-5646748c6d-h4ns4/api] INFO:     10.244.0.17:59128 - "POST /predict HTTP/1.1" 200 OK
+[pod/fraude-api-5646748c6d-z9qvn/api] INFO:     10.244.0.17:59080 - "POST /predict HTTP/1.1" 200 OK
+[pod/fraude-api-5646748c6d-z9qvn/api] INFO:     10.244.0.17:59094 - "POST /predict HTTP/1.1" 200 OK
+[pod/fraude-api-5646748c6d-z9qvn/api] INFO:     10.244.0.17:59100 - "POST /predict HTTP/1.1" 200 OK
+[pod/fraude-api-5646748c6d-z9qvn/api] INFO:     10.244.0.17:59140 - "POST /predict HTTP/1.1" 200 OK
+[pod/fraude-api-5d84bf5589-mbr4c/api]   File "/usr/local/lib/python3.12/site-packages/joblib/numpy_pickle.py", line 741, in load
+[pod/fraude-api-5d84bf5589-mbr4c/api]     with open(filename, "rb") as f:
+[pod/fraude-api-5d84bf5589-mbr4c/api]          ^^^^^^^^^^^^^^^^^^^^
+[pod/fraude-api-5d84bf5589-mbr4c/api] FileNotFoundError: [Errno 2] No such file or directory: 'models/modele.pkl'
+
+$ kubectl rollout undo deployment/fraude-api
+00:04:17 {'v2.0': 4} pods: 2 erreurs: 0
+reponses par pod : {'fraude-api-5646748c6d-z9qvn': 80, 'fraude-api-5646748c6d-h4ns4': 61}
+Warning: resource deployments/fraude-api was previously managed with 'kubectl apply'. Rolling back will not update the 
+kubectl.kubernetes.io/last-applied-configuration annotation, which may cause unexpected behavior on future 'kubectl 
+apply' operations. Consider using 'kubectl apply' with your previous configuration file instead.
+deployment.apps/fraude-api rolled back
+
+$ kubectl rollout status deployment/fraude-api --timeout=240s
+deployment "fraude-api" successfully rolled out
+
+$ kubectl get pods
+pod "observateur" deleted from default namespace
+NAME                          READY   STATUS        RESTARTS      AGE
+fraude-api-5646748c6d-h4ns4   1/1     Running       0             3m24s
+fraude-api-5646748c6d-z9qvn   1/1     Running       0             4m1s
+fraude-api-5d84bf5589-mbr4c   0/1     Terminating   2 (24s ago)   55s
+
+$ kubectl rollout history deployment/fraude-api
+deployment.apps/fraude-api 
+REVISION  CHANGE-CAUSE
+1         <none>
+3         <none>
+4         <none>

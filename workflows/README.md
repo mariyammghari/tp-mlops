@@ -1,0 +1,3 @@
+# Orange 3.41.0 et Orange3-Explain 0.6.11
+
+Ouvrir explication-tp8.ows avec les deux fichiers .tab dans ce dossier. Ces copies typées des CSV définissent fraude comme cible catégorielle et nuit comme variable binaire. Si les chemins sont à réassocier, choisir transactions.tab dans Transactions et benali.tab dans Benali. Le workflow a été relu par Orange Canvas avec huit widgets et onze liaisons. Les captures proviennent des widgets Orange lancés depuis Python. Paramètres utilisés : échantillonnage stratifié reproductible 75 %, 100 arbres reproductibles, classe 1, ICE centré sur montant. Le générateur initial donne les montants avant la multiplication par 1,3.

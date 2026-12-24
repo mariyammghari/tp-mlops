@@ -1,0 +1,7 @@
+23:40:30.821 | INFO    | Flow run 'helpful-macaw' - Beginning flow run 'helpful-macaw' for flow 
+23:40:40.232 | INFO    | Task run 'expliquer-cbc' - Finished in state Completed()
+23:40:40.258 | INFO    | Task run 'controler-6ea' - importances : montant 0.586, freq_24h 0.283, anciennete 0.264, 
+nuit 0.194
+23:40:40.267 | INFO    | Task run 'controler-6ea' - explications plausibles : montant en tete (44%)
+23:40:40.275 | INFO    | Task run 'controler-6ea' - Finished in state Completed()
+23:40:40.885 | INFO    | Flow run 'helpful-macaw' - Finished in state Completed()

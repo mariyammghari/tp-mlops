@@ -1,0 +1,11 @@
+23:43:27.356 | INFO    | Flow run 'artichoke-skylark' - Beginning flow run 'artichoke-skylark' for flow 
+23:43:37.122 | INFO    | Task run 'expliquer-6b6' - Finished in state Completed()
+23:43:37.209 | INFO    | Task run 'controler-1f5' - importances : statut_enquete 0.754, montant 0.285, nuit 0.056, 
+anciennete 0.046, freq_24h 0.045
+ValueError: variables non autorisees : ['statut_enquete']
+23:43:37.229 | ERROR   | Task run 'controler-1f5' - Finished in state Failed("Task run encountered an exception 
+ValueError: variables non autorisees : ['statut_enquete']")
+ValueError: variables non autorisees : ['statut_enquete']
+23:43:37.421 | INFO    | Flow run 'artichoke-skylark' - Finished in state Failed("Flow run encountered an exception: 
+ValueError: variables non autorisees : ['statut_enquete']")
+ValueError: variables non autorisees : ['statut_enquete']

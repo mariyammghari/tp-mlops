@@ -1,0 +1,9 @@
+modele explique : XGBoost_2_AutoML_1_20261225_00814
+  variable  scaled_importance
+   montant              1.000
+anciennete              0.533
+  freq_24h              0.487
+      nuit              0.285
+Mme Benali (log-cote) : {'montant': 3.023, 'anciennete': 0.456, 'freq_24h': -0.723, 'nuit': 3.384, 'BiasTerm': -2.463}
+P(fraude) = 0.975
+graphique ecrit

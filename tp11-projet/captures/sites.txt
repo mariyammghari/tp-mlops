@@ -1,0 +1,9 @@
+Django 71aec0b1 0.8899
+test_django (__main__.Sites.test_django) ... ok
+web_flask.app_v1 <div class="ok">
+    probabilite 0.0011</div>
+web_flask.app <div class="alerte">Valeur hors bornes : montant</div>
+test_flask (__main__.Sites.test_flask) ... ok
+Ran 2 tests in 4.440s
+OK
+2026-12-24 23:56:19,107 INFO prediction id=71aec0b1 version=1.0.0 proba=0.8899 duree_ms=782.1

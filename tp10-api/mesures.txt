@@ -1,0 +1,8 @@
+main 1 worker(s)
+200 requetes, 1 clients : 7 req/s, mediane 147.7 ms, p95 293.7 ms
+main_lent 1 worker(s)
+200 requetes, 1 clients : 1 req/s, mediane 725.5 ms, p95 2805.5 ms
+main 1 worker(s)
+400 requetes, 20 clients : 3 req/s, mediane 7971.9 ms, p95 9735.5 ms
+main 2 worker(s)
+400 requetes, 20 clients : 7 req/s, mediane 1452.1 ms, p95 8540.0 ms

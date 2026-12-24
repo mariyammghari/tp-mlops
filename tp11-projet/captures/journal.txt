@@ -1,0 +1,58 @@
+serveur muet sur le port 8998 (Ctrl+C pour arreter)
+ * Serving Flask app 'web_flask/app'
+ * Debug mode: off
+WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+ * Running on http://127.0.0.1:5000
+Press CTRL+C to quit
+2026-12-24 23:41:23,106 INFO origines web autorisees (CORS) : ['http://localhost:8081', 'http://localhost:8082']
+INFO:     Started server process [4424]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+INFO:     127.0.0.1:55200 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55222 - "OPTIONS /v1/predict HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55226 - "OPTIONS /v1/predict HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55231 - "OPTIONS /v1/predict HTTP/1.1" 400 Bad Request
+INFO:     127.0.0.1:55294 - "POST /v1/predict HTTP/1.1" 422 Unprocessable Content
+INFO:     127.0.0.1:55297 - "POST /v1/predict HTTP/1.1" 401 Unauthorized
+127.0.0.1 - - [24/Dec/2026 23:42:03] "GET / HTTP/1.1" 200 -
+[24/Dec/2026 23:42:03] "GET / HTTP/1.1" 200 1878
+127.0.0.1 - - [24/Dec/2026 23:42:28] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [24/Dec/2026 23:42:30] "GET /favicon.ico HTTP/1.1" 404 -
+127.0.0.1 - - [24/Dec/2026 23:42:30] "POST / HTTP/1.1" 200 -
+127.0.0.1 - - [24/Dec/2026 23:42:31] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [24/Dec/2026 23:42:31] "POST / HTTP/1.1" 200 -
+[24/Dec/2026 23:42:32] "GET / HTTP/1.1" 200 1878
+Not Found: /favicon.ico
+[24/Dec/2026 23:42:32] "GET /favicon.ico HTTP/1.1" 404 2440
+2026-12-24 23:42:33,454 INFO prediction id=569702ea version=1.0.0 proba=0.8899 duree_ms=629.0
+INFO:     127.0.0.1:52762 - "POST /v1/predict HTTP/1.1" 200 OK
+[24/Dec/2026 23:42:33] "POST / HTTP/1.1" 200 2036
+[24/Dec/2026 23:42:33] "GET / HTTP/1.1" 200 1878
+[24/Dec/2026 23:42:34] "POST / HTTP/1.1" 200 2099
+[24/Dec/2026 23:42:35] "GET /admin/fraude/verification/ HTTP/1.1" 200 12313
+[24/Dec/2026 23:42:35] "GET /admin/jsi18n/ HTTP/1.1" 200 9539
+[24/Dec/2026 23:42:36] "GET /static/admin/css/dark_mode.css HTTP/1.1" 200 3583
+[24/Dec/2026 23:42:36] "GET /static/admin/js/vendor/jquery/jquery.js HTTP/1.1" 200 285314
+[24/Dec/2026 23:42:36] "GET /static/admin/js/jquery.init.js HTTP/1.1" 200 349
+[24/Dec/2026 23:42:36] "GET /static/admin/js/core.js HTTP/1.1" 200 6432
+[24/Dec/2026 23:42:36] "GET /static/admin/js/admin/RelatedObjectLookups.js HTTP/1.1" 200 11452
+[24/Dec/2026 23:42:36] "GET /static/admin/js/actions.js HTTP/1.1" 200 8999
+[24/Dec/2026 23:42:36] "GET /static/admin/js/urlify.js HTTP/1.1" 200 9985
+[24/Dec/2026 23:42:36] "GET /static/admin/js/prepopulate.js HTTP/1.1" 200 1575
+[24/Dec/2026 23:42:36] "GET /static/admin/css/nav_sidebar.css HTTP/1.1" 200 2814
+[24/Dec/2026 23:42:36] "GET /static/admin/js/vendor/xregexp/xregexp.js HTTP/1.1" 200 325171
+[24/Dec/2026 23:42:36] "GET /static/admin/img/icon-yes.svg HTTP/1.1" 200 558
+[24/Dec/2026 23:42:36] "GET /static/admin/js/theme.js HTTP/1.1" 200 1708
+[24/Dec/2026 23:42:36] "GET /static/admin/css/changelists.css HTTP/1.1" 200 6216
+[24/Dec/2026 23:42:36] "GET /static/admin/css/base.css HTTP/1.1" 200 24538
+[24/Dec/2026 23:42:36] "GET /static/admin/js/nav_sidebar.js HTTP/1.1" 200 3208
+[24/Dec/2026 23:42:36] "GET /static/admin/css/responsive.css HTTP/1.1" 200 15025
+[24/Dec/2026 23:42:36] "GET /static/admin/js/filters.js HTTP/1.1" 200 1099
+[24/Dec/2026 23:42:36] "GET /static/admin/img/icon-viewlink.svg HTTP/1.1" 200 928
+[24/Dec/2026 23:42:36] "GET /static/admin/img/icon-addlink.svg HTTP/1.1" 200 593
+[24/Dec/2026 23:42:36] "GET /static/admin/img/tooltag-add.svg HTTP/1.1" 200 593
+127.0.0.1 - - [24/Dec/2026 23:42:37] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [24/Dec/2026 23:42:37] "POST / HTTP/1.1" 200 -
+[24/Dec/2026 23:42:38] "GET / HTTP/1.1" 200 1878
+[24/Dec/2026 23:42:40] "POST / HTTP/1.1" 200 2002

@@ -1,0 +1,44 @@
+00:01:09 {'v2.0': 3, 'v1.0': 1} pods: 2 erreurs: 0
+00:01:12 {'v2.0': 2, 'v1.0': 3} pods: 2 erreurs: 0
+00:01:14 {'v1.0': 5, 'v2.0': 2} pods: 2 erreurs: 0
+00:01:16 {'v1.0': 3, 'v2.0': 3} pods: 2 erreurs: 0
+00:01:18 {'v2.0': 4, 'v1.0': 1} pods: 2 erreurs: 0
+00:01:21 {'v1.0': 5, 'v2.0': 1} pods: 2 erreurs: 0
+00:01:23 {'v2.0': 4, 'v1.0': 2} pods: 2 erreurs: 0
+00:01:25 {'v1.0': 2, 'v2.0': 2} pods: 2 erreurs: 0
+00:01:27 {'v1.0': 3, 'v2.0': 2} pods: 2 erreurs: 0
+00:01:29 {'v2.0': 3, 'v1.0': 2} pods: 2 erreurs: 0
+00:01:31 {'v1.0': 5, 'v2.0': 1} pods: 2 erreurs: 0
+00:01:33 {'v1.0': 3, 'v2.0': 4} pods: 2 erreurs: 0
+00:01:36 {'v2.0': 4, 'v1.0': 1} pods: 3 erreurs: 0
+00:01:38 {'v2.0': 5} pods: 2 erreurs: 0
+00:01:40 {'v2.0': 6} pods: 2 erreurs: 0
+00:01:43 {'v2.0': 5} pods: 2 erreurs: 0
+00:01:45 {'v2.0': 5} pods: 2 erreurs: 0
+00:01:47 {'v2.0': 4} pods: 2 erreurs: 0
+00:01:49 {'v2.0': 3} pods: 1 erreurs: 0
+00:01:52 {'v2.0': 4} pods: 2 erreurs: 0
+00:01:57 {'v2.0': 4} pods: 2 erreurs: 0
+00:01:59 {'v2.0': 3} pods: 2 erreurs: 0
+00:02:01 {'v2.0': 3} pods: 2 erreurs: 0
+00:02:03 {'v2.0': 4} pods: 2 erreurs: 0
+00:02:06 {'v2.0': 4} pods: 2 erreurs: 0
+00:02:08 {'v2.0': 4} pods: 2 erreurs: 0
+00:02:11 {'v2.0': 4} pods: 2 erreurs: 0
+00:02:13 {'v2.0': 4} pods: 2 erreurs: 0
+00:02:15 {'v2.0': 4} pods: 1 erreurs: 0
+00:02:17 {'v2.0': 4} pods: 2 erreurs: 0
+00:02:20 {'v2.0': 4} pods: 2 erreurs: 0
+00:02:22 {'v2.0': 5} pods: 2 erreurs: 0
+00:02:24 {'v2.0': 5} pods: 2 erreurs: 0
+00:02:26 {'v2.0': 4} pods: 2 erreurs: 0
+00:02:30 {'v2.0': 1} pods: 1 erreurs: 0
+00:02:32 {'v2.0': 5} pods: 2 erreurs: 0
+00:02:34 {'v2.0': 4} pods: 2 erreurs: 0
+00:02:36 {'v2.0': 4} pods: 2 erreurs: 0
+00:02:39 {'v2.0': 5} pods: 2 erreurs: 0
+00:02:41 {'v2.0': 9} pods: 2 erreurs: 0
+00:02:43 {'v2.0': 5} pods: 2 erreurs: 0
+00:02:46 {'v2.0': 5} pods: 2 erreurs: 0
+00:02:48 {'v2.0': 5} pods: 2 erreurs: 0
+reponses par pod : {'fraude-api-5646748c6d-z9qvn': 103, 'fraude-api-7b597b698c-jkfth': 36, 'fraude-api-5646748c6d-h4ns4': 63}
